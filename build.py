@@ -4,6 +4,18 @@ import subprocess, pathlib, re, sys
 D = pathlib.Path(__file__).parent
 PRE = (D / "preamble.tex").read_text()
 
+# PDF metadata, added to the hyperref options already in preamble.tex
+HYPERREF = r"\usepackage[hidelinks]{hyperref}"
+assert PRE.count(HYPERREF) == 1, "preamble.tex must load hyperref once, as " + HYPERREF
+
+
+def preamble(title):
+    return PRE.replace(HYPERREF, r"\usepackage[hidelinks, pdftitle={" + title + r"}, pdfauthor={Israel Alcantara}]{hyperref}")
+
+
+def pdf_title(name):
+    return "Israel Alcantara Resume" if name == "PM" else "Israel Alcantara Resume - " + name.replace("_", " ")
+
 HEADER = r"""
 \begin{document}
 
@@ -221,7 +233,7 @@ PRE_EXTRA = {
 
 
 def build(name):
-    tex = PRE + PRE_EXTRA.get(name, "") + HEADER + "".join(VERSIONS[name]) + "\\end{document}\n"
+    tex = preamble(pdf_title(name)) + PRE_EXTRA.get(name, "") + HEADER + "".join(VERSIONS[name]) + "\\end{document}\n"
     stem = f"Israel_Alcantara_Resume_{name}"
     tex = re.sub(r"(\\resumeSubheading\n(?:.*\n){2})(\s*)\\resumeLine", r"\1\2\\resumeFirstLine", tex)
     tex = re.sub(r"(\\resume(?:First)?Line\{.*\}\n)(\s*\\resumeSubheading)", r"\1    \\resumeSchoolGap\n\2", tex)
