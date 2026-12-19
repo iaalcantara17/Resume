@@ -45,7 +45,7 @@ SKILLS = lines("Skills", [
 ])
 
 PROF = section("Professional Experience", [
-    entry("Best Buy", "Secaucus, NJ", "Geek Squad Agent", "Nov 2026 -- Present", [
+    entry("Best Buy", "Secaucus, NJ", "Geek Squad Consultation Agent", "Nov 2026 -- Present", [
         "Serve as the first point of contact for customers' computer, phone, and device issues, handling check-in and checkout with detailed notes and repair time estimates.",
         "Set up new devices, advise customers on whether to repair or replace, and keep them updated on service-queue status.",
         "Partner with other agents on complex repairs and complete Best Buy's certified training courses."]),
@@ -57,12 +57,10 @@ PROF = section("Professional Experience", [
         "Moved into a suite runner role once MetLife's own staff covered beertending, restocking bars with regular and alcoholic beverages, ice, and garnishes whenever supplies ran low.",
         "Handled teardown and restocking after each shift, putting every item back in its original spot so drinks stayed cold and the area was left as clean as I found it.",
         "Worked with a large event staff team to keep service lines moving during peak crowds."]),
-    entry("Amazon Web Services (AWS)", "Arlington, VA", "Software Development Engineer Intern", "May 2025 -- Aug 2025", [
-        "Instrumented Java emitters with 13 custom CloudWatch metrics to measure how much metric data in private, air-gapped regions could be compressed, then used the dashboards to choose the approach.",
-        "Designed and shipped a lossless consecutive-duplicate compression algorithm for the Amazon Dedicated Cloud BlackMirror metrics pipeline (Java, XML), cutting export payloads by an average of 38 GB a day and up to 60 GB a day across 3 air-gapped regions while meeting customers' privacy concerns.",
-        "Built a matching decompressor that restores every data point exactly, and wrote 30+ JUnit tests for round-trip correctness and edge cases.",
-        "Published a cross-region dashboard the wider team used to size the impact, and scoped delta encoding and sum-only compression as follow-on roadmap items.",
-        "Took part in the team's daily standups."]),
+    entry("Amazon Web Services (AWS), Amazon Dedicated Cloud", "Arlington, VA", "Software Development Engineer Intern", "May 2025 -- Aug 2025", [
+        r"Built \textbf{lossless compression} for repeated metric values moving between isolated cloud regions and the main metrics pipeline (Java), with a matching decompressor and error handling.",
+        r"Wrote \textbf{dozens of unit tests} (JUnit) and used Amazon Q Developer to get up to speed on the codebase.",
+        r"Built \textbf{custom CloudWatch metrics and a dashboard} to measure how much of the data repeated before designing the compression."]),
     entry("Adamas Building Services", "Long Branch, NJ", "Beach Attendant & Lifeguard", "Jul 2023 -- Sep 2023", [
         "Monitored three condominium pools, enforced safety rules, ran chemical checks three times a day, and gave CPR and first aid when needed, watching over about 80 swimmers per shift and closing the season with zero accidents.",
         "Coordinated the daily setup and teardown of 150+ chairs, umbrellas, and water-sport items, and worked with facilities to keep a 95% cleanliness rating and raise guest-satisfaction feedback by 45%."]),

@@ -112,7 +112,7 @@
   \resumeSubHeadingListStart
     \resumeSubheading
       {Best Buy}{Secaucus, NJ}
-      {Geek Squad Agent}{Nov 2026 -- Present}
+      {Geek Squad Consultation Agent}{Nov 2026 -- Present}
       \resumeItemListStart
         \resumeItem{Serve as the first point of contact for customers' computer, phone, and device issues, handling check-in and checkout with detailed notes and repair time estimates.}
         \resumeItem{Set up new devices, advise customers on whether to repair or replace, and keep them updated on service-queue status.}
@@ -135,14 +135,12 @@
         \resumeItem{Worked with a large event staff team to keep service lines moving during peak crowds.}
       \resumeItemListEnd
     \resumeSubheading
-      {Amazon Web Services (AWS)}{Arlington, VA}
+      {Amazon Web Services (AWS), Amazon Dedicated Cloud}{Arlington, VA}
       {Software Development Engineer Intern}{May 2025 -- Aug 2025}
       \resumeItemListStart
-        \resumeItem{Instrumented Java emitters with 13 custom CloudWatch metrics to measure how much metric data in private, air-gapped regions could be compressed, then used the dashboards to choose the approach.}
-        \resumeItem{Designed and shipped a lossless consecutive-duplicate compression algorithm for the Amazon Dedicated Cloud BlackMirror metrics pipeline (Java, XML), cutting export payloads by an average of 38 GB a day and up to 60 GB a day across 3 air-gapped regions while meeting customers' privacy concerns.}
-        \resumeItem{Built a matching decompressor that restores every data point exactly, and wrote 30+ JUnit tests for round-trip correctness and edge cases.}
-        \resumeItem{Published a cross-region dashboard the wider team used to size the impact, and scoped delta encoding and sum-only compression as follow-on roadmap items.}
-        \resumeItem{Took part in the team's daily standups.}
+        \resumeItem{Built \textbf{lossless compression} for repeated metric values moving between isolated cloud regions and the main metrics pipeline (Java), with a matching decompressor and error handling.}
+        \resumeItem{Wrote \textbf{dozens of unit tests} (JUnit) and used Amazon Q Developer to get up to speed on the codebase.}
+        \resumeItem{Built \textbf{custom CloudWatch metrics and a dashboard} to measure how much of the data repeated before designing the compression.}
       \resumeItemListEnd
     \resumeSubheading
       {Adamas Building Services}{Long Branch, NJ}
