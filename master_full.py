@@ -140,7 +140,7 @@ VOL = section("Volunteering", [
 ])
 
 def main():
-    tex = B.PRE + B.HEADER + EDU + SKILLS + PROF + CAMPUS + PROJECTS + ORGS + VOL + "\\end{document}\n"
+    tex = B.preamble("Israel Alcantara Resume - Master") + B.HEADER + EDU + SKILLS + PROF + CAMPUS + PROJECTS + ORGS + VOL + "\\end{document}\n"
     stem = "Israel_Alcantara_Resume_Master"
     tex = re.sub(r"(\\resumeSubheading\n(?:.*\n){2})(\s*)\\resumeLine", r"\1\2\\resumeFirstLine", tex)
     tex = re.sub(r"(\\resume(?:First)?Line\{.*\}\n)(\s*\\resumeSubheading)", r"\1    \\resumeSchoolGap\n\2", tex)
