@@ -101,12 +101,11 @@
     % AWS
     \resumeExperience
       {Software Development Engineer Intern}{May 2025 -- Aug. 2025}
-      {Amazon Web Services (AWS) -- Amazon Dedicated Cloud (ADC), BlackMirror}{Arlington, VA}
+      {Amazon Web Services (AWS), Amazon Dedicated Cloud}{Arlington, VA}
       \resumeItemListStart
-        \resumeItem{Shipped a lossless consecutive-duplicate datapoint compression algorithm into the BlackMirror commercial metrics pipeline (Java, XML), modifying a \textbf{shared ADC-wide XML schema} to add a \texttt{duplicates} field and delivering a matching decompressor that guarantees exact reconstruction.}
-        \resumeItem{Reduced metric export payloads by \textbf{up to 60 GB/day} (avg 38 GB/day) across \textbf{3 air-gapped regions}, collapsing up to 100M consecutive duplicate datapoints per region daily while preserving min/max/avg/sum/sample-count fidelity.}
-        \resumeItem{Instrumented the compression path with 13 custom CloudWatch metrics (compression-opportunity flags, bytes saved, duplicate run length, per-metric-type stats) and published a cross-region dashboard used by the wider team to size impact.}
-        \resumeItem{Authored 30+ JUnit tests covering round-trip correctness, edge cases, and error handling; scoped delta-encoding and sum-only compression as follow-on roadmap items for future quarters.}
+        \resumeItem{Built \textbf{lossless compression} for repeated metric values moving between isolated cloud regions and the main metrics pipeline (Java), with a matching decompressor and error handling.}
+        \resumeItem{Wrote \textbf{dozens of unit tests} (JUnit) and used Amazon Q Developer to get up to speed on the codebase.}
+        \resumeItem{Built \textbf{custom CloudWatch metrics and a dashboard} to measure how much of the data repeated before designing the compression.}
       \resumeItemListEnd
 
     % SHPE
@@ -142,7 +141,7 @@
 \section{Projects}
     \resumeSubHeadingListStart
       \resumeProjectHeading
-          {\textbf{LinkdUp} $|$ \emph{React Native, TypeScript, Node.js, Supabase Postgres, Render, Vercel} $|$ \href{https://linkdup.app}{\underline{linkdup.app}}}{Feb. 2026 -- May 2026}
+          {\textbf{LinkdUp} $|$ \emph{React Native, TypeScript, Node.js, Supabase Postgres, Render, Vercel} $|$ \href{https://linkdup.app}{\underline{linkdup.app}}}{Jan. 2026 -- May 2026}
           \resumeItemListStart
             \resumeItem{Shipped a production mobile-first web app for group meetup coordination as \textbf{backend engineer on a five-person team} for the NJIT CS491 senior capstone, \textbf{placing 2nd overall}; deployed live with Google OAuth, Supabase Postgres (27+ schema migrations, row-level security), and Supabase Realtime websockets powering a locked-step swipe-voting engine synchronized across all party members.}
             \resumeItem{Integrated Google Places API for geographic midpoint venue discovery and Google Calendar API for one-click event export; built a TikTok-style social feed, followers/block system, and collaborative date-voting flow across a full Expo/React Native Web frontend, Express/Node backend, and Render + Vercel deployment pipeline.}
@@ -161,7 +160,7 @@
   \resumeSubHeadingListStart
     \resumeSubheading
       {Montclair State University -- Feliciano School of Business}{Montclair, NJ}
-      {Master of Business Administration}{Expected Fall 2028}
+      {Master of Business Administration $|$ GPA: 4.0}{Dec 2028 (expected)}
       \vspace{2pt}\item[] \small \textbf{Relevant Coursework}: Global Economy, Business Statistics, Strategic Information Systems, Business Essentials
     \resumeSubheading
       {New Jersey Institute of Technology -- Ying Wu College of Computing}{Newark, NJ}

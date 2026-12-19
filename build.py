@@ -19,7 +19,7 @@ HEADER = r"""
 
 MSU = r"""    \resumeSubheading
       {Montclair State University}{Montclair, NJ}
-      {Master of Business Administration $|$ Feliciano School of Business $|$ GPA: 4.0}{Expected Dec 2028}
+      {Master of Business Administration $|$ Feliciano School of Business $|$ GPA: 4.0}{Dec 2028 (expected)}
 """
 MSU_CW = r"""      \resumeLine{\textbf{Coursework}: Business Statistics, Strategic Information Systems, Business Essentials, Global Economy}
 """
@@ -73,7 +73,7 @@ def summary(text):
 
 
 JOBS = {
-    "bestbuy": ("Best Buy", "Secaucus, NJ", "Geek Squad Agent", "Nov 2026 -- Present", {
+    "bestbuy": ("Best Buy", "Secaucus, NJ", "Geek Squad Consultation Agent", "Nov 2026 -- Present", {
         "a": "Serve as the first point of contact for customers' hardware issues, documenting each case and giving repair estimates.",
         "b": "Set up new devices, advise on repair or replace, update customers on queues, and partner on complex repairs.",
         "b3": "Set up new devices, advise customers on repair or replace, and keep them updated on service-queue status.",
@@ -87,14 +87,10 @@ JOBS = {
         "s": "Moved into a suite runner role, restocking bars with drinks, alcohol, ice, and garnishes as they ran low.",
         "t": "Handled teardown and restocking after shifts, leaving every item in its spot and the area as clean as I found it.",
     }),
-    "aws": ("Amazon Web Services (AWS)", "Arlington, VA", "Software Development Engineer Intern", "May 2025 -- Aug 2025", {
-        "a": "Instrumented Java emitters with 13 CloudWatch metrics to monitor how much air-gapped data could be compressed.",
-        "b": "Designed and shipped a lossless compression algorithm for the Amazon Dedicated Cloud BlackMirror metrics pipeline, cutting exports by an average of 38 GB a day across 3 air-gapped regions while meeting customers' privacy concerns.",
-        "c": "Built a decompressor that restores every data point, tested it with 30+ JUnit tests, and published a dashboard.",
-        "pa": "Defined 13 custom CloudWatch metrics to measure how much air-gapped metric data could be compressed.",
-        "pb": "Delivered a lossless compression feature on the Amazon Dedicated Cloud BlackMirror team that cut export payloads by an average of 38 GB a day across 3 air-gapped regions while meeting customers' privacy concerns.",
-        "pc": "Validated the release with 30+ automated tests and a cross-region impact dashboard for the wider team.",
-        "r": "Shipped a compression feature that cut data exports by an average of 38 GB a day across 3 regions.",
+    "aws": ("Amazon Web Services (AWS), Amazon Dedicated Cloud", "Arlington, VA", "Software Development Engineer Intern", "May 2025 -- Aug 2025", {
+        "a": r"Built \textbf{lossless compression} for repeated metric values moving between isolated cloud regions and the main metrics pipeline (Java), with a matching decompressor and error handling.",
+        "b": r"Wrote \textbf{dozens of unit tests} (JUnit) and used Amazon Q Developer to get up to speed on the codebase.",
+        "c": r"Built \textbf{custom CloudWatch metrics and a dashboard} to measure how much of the data repeated before designing the compression.",
     }),
     "adamas": ("Adamas Building Services", "Long Branch, NJ", "Beach Attendant \\& Lifeguard", "Jul 2023 -- Sep 2023", {
         "a": "Guarded 3 pools and about 80 swimmers a shift with zero accidents, and set up 150+ chairs and umbrellas daily.",
@@ -182,7 +178,7 @@ VERSIONS = {
         education(njit_cw=False),
         skills(["pm", "it", "prog"]),
         exp_section(CAMPUS, [("ca", "abc"), ("mtss", ["d3", "r3", "b"]), ("shpe", "abc")]),
-        exp_section(PROF, [("bestbuy", ["a", "b3", "c3"]), ("aws", ["pa", "pb", "pc"])]),
+        exp_section(PROF, [("bestbuy", ["a", "b3", "c3"]), ("aws", "abc")]),
         projects([("linkdup", "a")]),
     ],
     "IT_Analyst": [
@@ -209,16 +205,23 @@ VERSIONS = {
         projects([("linkdup", "ab"), ("portfolio", "a"), ("data", "a"), ("sfort", "a")]),
     ],
     "Retail": [
-        summary("Bilingual Best Buy Geek Squad Agent with customer-facing experience in tech support, residence life, and event service, seeking a retail sales role."),
-        exp_section(PROF, [("bestbuy", ["a", "b3", "c3"]), ("amerivents", "a"), ("eventaces", "ast"), ("aws", "r"), ("adamas", "a")]),
+        summary("Bilingual Best Buy Geek Squad Consultation Agent with customer-facing experience in tech support, residence life, and event service, seeking a retail sales role."),
+        exp_section(PROF, [("bestbuy", ["a", "b3", "c3"]), ("amerivents", "a"), ("eventaces", "ast"), ("aws", "abc"), ("adamas", "a")]),
         exp_section(CAMPUS, [("ca", "ab"), ("mtss", "ab"), ("eop", ["a", "e2"]), ("shpe", "b"), ("ra", "a")]),
         skills(["retail", "lang"]),
     ],
 }
 
 
+# Per-version layout overrides, added after the shared preamble.
+# PM uses 7pt under section headings (9pt in preamble.tex) to stay on one page.
+PRE_EXTRA = {
+    "PM": "\\titlespacing*{\\section}{0pt}{6pt}{7pt}\n",
+}
+
+
 def build(name):
-    tex = PRE + HEADER + "".join(VERSIONS[name]) + "\\end{document}\n"
+    tex = PRE + PRE_EXTRA.get(name, "") + HEADER + "".join(VERSIONS[name]) + "\\end{document}\n"
     stem = f"Israel_Alcantara_Resume_{name}"
     tex = re.sub(r"(\\resumeSubheading\n(?:.*\n){2})(\s*)\\resumeLine", r"\1\2\\resumeFirstLine", tex)
     tex = re.sub(r"(\\resume(?:First)?Line\{.*\}\n)(\s*\\resumeSubheading)", r"\1    \\resumeSchoolGap\n\2", tex)
