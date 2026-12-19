@@ -19,7 +19,7 @@ HEADER = r"""
 
 MSU = r"""    \resumeSubheading
       {Montclair State University}{Montclair, NJ}
-      {Master of Business Administration $|$ Feliciano School of Business $|$ GPA: 4.0}{Expected Dec 2028}
+      {Master of Business Administration $|$ Feliciano School of Business $|$ GPA: 4.0}{Dec 2028 (expected)}
 """
 MSU_CW = r"""      \resumeLine{\textbf{Coursework}: Business Statistics, Strategic Information Systems, Business Essentials, Global Economy}
 """
